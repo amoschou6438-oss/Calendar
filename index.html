@@ -874,8 +874,8 @@
   button{ font-family:inherit; }
   .wrap{ max-width:430px; padding:max(28px, env(safe-area-inset-top)) 16px 60px; }
   .brand{ display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:24px; color:var(--muted); }
-  .brand img{ height:52px; }
-  .brand h1{ margin:0; font-size:30px; font-weight:600; letter-spacing:6px; }
+  .brand img{ height:78px; }
+  .brand h1{ margin:0; font-size:45px; font-weight:600; letter-spacing:9px; white-space:nowrap; }
 
   .cal-card{ background:linear-gradient(145deg,#ebedf3,#dfe2eb); border-radius:34px; padding:22px 20px 24px;
     box-shadow:-14px -14px 34px rgba(255,255,255,.9), 16px 20px 40px rgba(133,140,165,.42); user-select:none; -webkit-user-select:none; }
@@ -3891,6 +3891,38 @@ function __bkRestoreLS(snap, skip) {
     if(action === 'autobackup') runAutoBackup();
     else if(action === 'autorestore') runAutoRestore();
   });
+})();
+</script>
+<style>
+  .dango-touch{ position:fixed; z-index:2147483647; pointer-events:none; font-size:32px; line-height:1; transform:translate(-50%,-120%); opacity:0; transition:opacity .25s; }
+</style>
+<script>
+/* 🍡 遊標：電腦版取代滑鼠游標，手機版跟著手指出現 */
+(function(){
+  var c = document.createElement('canvas');
+  c.width = c.height = 32;
+  var g = c.getContext('2d');
+  g.translate(32, 0); g.scale(-1, 1);          // 左右翻轉，讓糰子朝左上角
+  g.font = '28px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('🍡', 16, 17);
+  var st = document.createElement('style');
+  st.textContent = '*{ cursor:url(' + c.toDataURL() + ') 5 5, auto !important; }';
+  document.head.appendChild(st);
+
+  var d = document.createElement('div');
+  d.className = 'dango-touch';
+  d.textContent = '🍡';
+  d.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(d);
+  function move(e){
+    var t = e.touches[0];
+    d.style.left = t.clientX + 'px';
+    d.style.top = t.clientY + 'px';
+    d.style.opacity = 1;
+  }
+  document.addEventListener('touchstart', move, {passive:true});
+  document.addEventListener('touchmove', move, {passive:true});
 })();
 </script>
 </body>
